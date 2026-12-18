@@ -1,4 +1,4 @@
-# Resolving Brocard–Ramanujan and Erdős 393
+# Resolving Brocard–Ramanujan, Erdős 393, and Parts of Erdos 373 and Erdos 977 with Beal's Height Inequality
 
 Paper, Lean 4 proofs and computations for
 
