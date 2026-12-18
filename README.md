@@ -13,16 +13,15 @@ The paper uses the height inequality proved in Lean in OpenAI's formalization of
 | Folder | Contents |
 | --- | --- |
 | `paper/` | LaTeX source and PDF |
-| `palomar/` | Lean 4 proofs (current version, a Lake project); see `palomar/README.md` |
-| `lean/` | Earlier Lean version, kept for reference |
+| `palomar/` | Lean 4 proofs (a Lake project); see `palomar/README.md` |
 | `computation/` | Programs behind the numerical claims that are not machine-checked; see `computation/README.md` |
 
 ## Lean proofs
 
 | Folder | Contents |
 | --- | --- |
-| `palomar/` | **Current version.** A self-contained Lake project (Lean `v4.35.0-rc2`, Mathlib `0653561`) in the layout of the [Palomar](https://palomar-registry.org/) registry. It bundles the part of OpenAI's development that the proofs use (Apache-2.0, `palomar/OAI/`, porting changes in `palomar/OAI/PATCHES.md`), proves Theorem A itself, and needs nothing else. `Challenge.lean` states the main results with Mathlib-only imports; `Solution.lean` proves them. See `palomar/README.md`. |
-| `lean/` | Earlier version (Lean 4.34.1), built by `lean/build_bc.sh` against checkouts of OpenAI's development and of Tariolle's Brocard–Ramanujan proof (used for Theorem A). Kept for reference. |
+| `palomar/` | A self-contained Lake project (Lean `v4.35.0-rc2`, Mathlib `0653561`) in the layout of the [Palomar](https://palomar-registry.org/) registry. It bundles the part of OpenAI's development that the proofs use (Apache-2.0, `palomar/OAI/`, porting changes in `palomar/OAI/PATCHES.md`), proves Theorem A itself, and needs nothing else. `Challenge.lean` states the main results with Mathlib-only imports; `Solution.lean` proves them. See `palomar/README.md`. |
+| branch `lean-4.34` | Earlier version (Lean 4.34.1, folder `lean/`), built by `lean/build_bc.sh` against checkouts of OpenAI's development and of Tariolle's Brocard–Ramanujan proof (used for Theorem A). Kept for reference; Palomar requires every Lean file on the submitted commit to use the module system, so it is not on `main`. |
 
 ```sh
 cd palomar
@@ -32,4 +31,4 @@ lake build
 
 ## Licence
 
-Code (`palomar/`, `lean/`, `computation/`): Apache License 2.0, see `LICENSE`. Paper (`paper/`): CC BY 4.0, see `paper/LICENSE`.
+Code (`palomar/`, `computation/`): Apache License 2.0, see `LICENSE`. Paper (`paper/`): CC BY 4.0, see `paper/LICENSE`.
