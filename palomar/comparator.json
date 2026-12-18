@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BrocardErdos.brocard_ramanujan",
+    "BrocardErdos.factorial_eq_two_consecutive",
+    "BrocardErdos.factorial_eq_three_consecutive",
+    "BrocardErdos.spread_one",
+    "BrocardErdos.spread_two",
+    "BrocardErdos.spread_eventually_false",
+    "BrocardErdos.f393_div_tendsto_one",
+    "BrocardErdos.f393_le_of_dvd",
+    "BrocardErdos.f393_gap_unbounded",
+    "BrocardErdos.f393_gap_upper",
+    "BrocardErdos.two_adic_window",
+    "BrocardErdos.pow2_window",
+    "BrocardErdos.factorial_mul_factorial_near",
+    "BrocardErdos.factorial_mul_factorial_finite",
+    "BrocardErdos.dabrowski_log",
+    "BrocardErdos.dabrowski_le",
+    "BrocardErdos.large_prime_factorial_add_one",
+    "BrocardErdos.large_prime_factorial_sub_one"
+  ],
+  "definition_names": [
+    "BrocardErdos.SpreadProduct",
+    "BrocardErdos.IsWindow",
+    "BrocardErdos.f393"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

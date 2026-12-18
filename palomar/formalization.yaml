@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Factorials near squares and products of nearby integers (Brocard–Ramanujan, Erdős 393)"
+  description: >-
+    Lean proofs that n! + 1 is a square only for n = 4, 5, 7 (Brocard–Ramanujan), that
+    n! = x(x+1) only for n = 2, 3 and n! = x(x+1)(x+2) only for n = 3, 4, 5, 6, and, for Erdős
+    Problem #393 on the least width f(n) of a window of integers whose product is n!, that f(n) ≤ 2
+    exactly for 2 ≤ n ≤ 7, f(n) → ∞, f(n)/n → 1, and n − f(n) is unbounded but at most
+    (2 + δ) log₂ n for large n. Also: a!b! = c! has finitely many solutions with 2 ≤ a ≤ b ≤ c − 2,
+    asymptotic forms of Dąbrowski's bound for n! + a² = y² and of Erdős #977 (n! ± 1 has a prime
+    factor at least 0.12 n log n), a 2-adic window bound, and a window bound for (2^r)!. The deep
+    input is the height inequality Spectral.inequality from OpenAI's Lean formalization of Beal's
+    conjecture; finite ranges are kernel-checked modular scans.
+  authors:
+    - "Jonathan S. Hartley"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jonathan S. Hartley"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11D85", "11N25", "11Y50", "05A10", "03B35"]
+
+sources:
+  - title: "Resolving Brocard–Ramanujan and Erdős 393: factorials near squares and products of nearby integers"
+    authors:
+      - "Jonathan S. Hartley"
+    type: paper
+    location: "https://github.com/jon-hartley/brocard-ramanujan-erdos393/tree/main/paper"
+    relationship: formalizes
+    note: >-
+      The paper this repository accompanies. Its Brocard–Ramanujan, n! = x(x+1), n! = x(x+1)(x+2)
+      and Erdős #393 results are formalized here; the formal proofs use larger explicit cutoffs
+      (10^6, 50,000) than the paper (7,981; 26,053).
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Beal's conjecture: Lean formalization (openai/math)"
+    authors:
+      - "OpenAI"
+    type: formalization
+    id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676"
+    location: "https://github.com/openai/math"
+    relationship: background
+    note: >-
+      Source of the height inequality Spectral.inequality and the cyclic local framework, vendored
+      in OAI/ under Apache-2.0 with the small toolchain-port changes listed in OAI/PATCHES.md.
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+  - title: "A proof of the Brocard–Ramanujan conjecture"
+    authors:
+      - "A. Berish"
+    type: paper
+    relationship: background
+    note: "Independent proof of Brocard–Ramanujan from the same inequality; source of Proposition 2.1 of the paper."
+    author_endorsement: not-contacted
+  - title: "The Brocard–Ramanujan equation and the separation of the factorial"
+    authors:
+      - "K. Z.-U. Hotta"
+    type: paper
+    relationship: background
+    note: "Independent proof of Brocard–Ramanujan from the same inequality."
+    author_endorsement: not-contacted
+  - title: "A Lean proof of the Brocard–Ramanujan conjecture (Erdős #398)"
+    authors:
+      - "F. Tariolle"
+    type: formalization
+    location: "https://github.com/Tariolle/brocard-ramanujan"
+    relationship: background
+    note: >-
+      Earlier Lean proof of Brocard–Ramanujan from the same inequality, with the same local
+      weights at q = 4. No code from it is used here: the pair bound, the local gains, the
+      endpoints and the finite-range scans in this repository were written independently.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #393"
+    type: web post
+    location: "https://www.erdosproblems.com/393"
+    relationship: background
+  - title: "Erdős Problem #977"
+    type: web post
+    location: "https://www.erdosproblems.com/977"
+    relationship: background
+
+related_formalizations:
+  - id: "https://github.com/Tariolle/brocard-ramanujan"
+    relationship: independent
+    note: "Independent Lean proof of Brocard–Ramanujan (Theorem A here) from the same inequality."
+
+status:
+  scope: >-
+    Formalized: all statements in Challenge.lean. Theorems B and C and Theorem A are proved with
+    cutoffs 10^6 and 50,000 for the height argument instead of the paper's 7,981 and 26,053,
+    with the ranges below checked by kernel computation. Theorem J(b) is formalized in the
+    weaker form n − f(n) ≤ (2 + δ) log₂ n; Theorem K in the forms n! ≤ a^18 and n ≤ a for large n;
+    Theorem L with the constant 0.12 in place of 0.159. Not formalized: the explicit thresholds
+    and constants of Theorems H, I (error term), K and L, Theorem G (levels three to five), the
+    exact values of f(n) for n ≤ 200, and Proposition 8.9 (f(2^r) = 2^r − 2), which are
+    computations reported in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (Anthropic) agent with shell and Lean toolchain"
+      tool_setup: "AI-assisted: the agent wrote the Lean proofs, the certificate generator and the port of OpenAI's files, and ran all builds; the author directed the work and reviewed the statements."
+      cost:
+        wall_time: "several days"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace, two cores"
+      prompting_notes: "Iterative natural-language direction from the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics and the Lean development were produced with Claude under the author's
+    direction. Statements in Challenge.lean were written to match the paper and were checked
+    by the author.
+
+fidelity:
+  divergences: >-
+    Larger cutoffs for the height argument than in the paper (see status.scope); Theorem J(b),
+    K and L in weaker but non-explicit forms; f393 is defined with windows starting at a ≥ 1,
+    and SpreadProduct allows any start a ≥ 0 (a window containing 0 has product 0, so the
+    two agree on n!).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "The author read the statements in Challenge.lean against the paper. No independent mathematical review yet."
+
+alignment:
+  namespace: "BrocardErdos"
+  statements:
+    - source: "Theorem A (Brocard–Ramanujan)"
+      lean: "BrocardErdos.brocard_ramanujan"
+      module: "Challenge"
+      status: proved
+      note: "Independent proof by the pair bound and a modular scan."
+    - source: "Theorem B"
+      lean: "BrocardErdos.factorial_eq_two_consecutive"
+      module: "Challenge"
+      status: proved
+      note: "Cutoff 10^6 instead of 7,981."
+    - source: "Theorem C"
+      lean: "BrocardErdos.factorial_eq_three_consecutive"
+      module: "Challenge"
+      status: proved
+      note: "Cutoff 50,000 instead of 26,053."
+    - source: "Theorem D (Erdős #393, levels one and two)"
+      lean: "BrocardErdos.spread_two"
+      module: "Challenge"
+      status: proved
+      note: "Also BrocardErdos.spread_one."
+    - source: "Theorem F (f(n) → ∞)"
+      lean: "BrocardErdos.spread_eventually_false"
+      module: "Challenge"
+      status: proved
+      note: "Stated as: for every width K, no window of width K works for large n."
+    - source: "Theorem I (f(n)/n → 1)"
+      lean: "BrocardErdos.f393_div_tendsto_one"
+      module: "Challenge"
+      status: adapted
+      note: "The limit only; the error term is not formalized."
+    - source: "Theorem J"
+      lean: "BrocardErdos.f393_gap_upper"
+      module: "Challenge"
+      status: adapted
+      note: "Part (a): f393_le_of_dvd and f393_gap_unbounded. Part (b) in the weaker form (2 + δ) log₂ n."
+    - source: "Corollaries E and 8.7"
+      lean: "BrocardErdos.factorial_mul_factorial_finite"
+      module: "Challenge"
+      status: proved
+      note: "Also BrocardErdos.factorial_mul_factorial_near (Corollary E)."
+    - source: "Theorem K (Dąbrowski)"
+      lean: "BrocardErdos.dabrowski_le"
+      module: "Challenge"
+      status: adapted
+      note: "Asymptotic, non-explicit forms; also BrocardErdos.dabrowski_log."
+    - source: "Theorem L (Erdős #977)"
+      lean: "BrocardErdos.large_prime_factorial_add_one"
+      module: "Challenge"
+      status: adapted
+      note: "Constant 0.12; also BrocardErdos.large_prime_factorial_sub_one."
+    - source: "Propositions 8.3 and 8.8"
+      lean: "BrocardErdos.pow2_window"
+      module: "Challenge"
+      status: proved
+      note: "Also BrocardErdos.two_adic_window (Proposition 8.3)."
+
+acknowledgements: >-
+  OpenAI's Lean formalization of Beal's conjecture supplies the height inequality. Thanks to the
+  Mathlib community. Berish, Hotta and Tariolle gave the first proofs of Brocard–Ramanujan from
+  the same inequality.
